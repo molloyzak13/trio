@@ -1,0 +1,4 @@
+Added docstrings to :class:`~trio.MemorySendChannel`, :class:`~trio.MemoryReceiveChannel`,
+:class:`~trio.MemoryChannelStatistics`, :meth:`trio._subprocess.HasFileno.fileno`, and
+:attr:`trio.lowlevel.ParkingLot.broken_by`. These previously appeared in the docs without
+any description.

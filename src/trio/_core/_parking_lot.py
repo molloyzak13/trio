@@ -152,6 +152,12 @@ class ParkingLot:
     # items
     _parked: OrderedDict[Task, None] = attrs.field(factory=OrderedDict, init=False)
     broken_by: list[Task] = attrs.field(factory=list, init=False)
+    """A list of :class:`~trio.lowlevel.Task` objects that broke this lot.
+
+    Each call to :meth:`break_lot` appends a task to this list. If the lot
+    has not been broken, this is an empty list.
+
+    """
 
     def __len__(self) -> int:
         """Returns the number of parked tasks."""

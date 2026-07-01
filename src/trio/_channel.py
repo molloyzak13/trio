@@ -118,6 +118,13 @@ class open_memory_channel(tuple["MemorySendChannel[T]", "MemoryReceiveChannel[T]
 
 @attrs.frozen
 class MemoryChannelStatistics:
+    """A snapshot of runtime statistics for a memory channel.
+
+    Returned by `MemorySendChannel.statistics` and
+    `MemoryReceiveChannel.statistics`. All fields are read-only integers.
+
+    """
+
     current_buffer_used: int
     max_buffer_size: int | float
     open_send_channels: int
@@ -152,6 +159,15 @@ class MemoryChannelState(Generic[T]):
 @final
 @attrs.define(eq=False, repr=False, slots=False)
 class MemorySendChannel(SendChannel[SendType], metaclass=NoPublicConstructor):
+    """The send side of a memory channel.
+
+    You don't construct this directly; use `open_memory_channel` to create
+    a channel and get both its send and receive sides.
+
+    See `open_memory_channel` for the full channel documentation.
+
+    """
+
     _state: MemoryChannelState[SendType]
     _closed: bool = False
     # This is just the tasks waiting on *this* object. As compared to
@@ -300,6 +316,15 @@ class MemorySendChannel(SendChannel[SendType], metaclass=NoPublicConstructor):
 @final
 @attrs.define(eq=False, repr=False, slots=False)
 class MemoryReceiveChannel(ReceiveChannel[ReceiveType], metaclass=NoPublicConstructor):
+    """The receive side of a memory channel.
+
+    You don't construct this directly; use `open_memory_channel` to create
+    a channel and get both its send and receive sides.
+
+    See `open_memory_channel` for the full channel documentation.
+
+    """
+
     _state: MemoryChannelState[ReceiveType]
     _closed: bool = False
     _tasks: set[trio._core._run.Task] = attrs.Factory(set)
